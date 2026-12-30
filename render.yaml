@@ -1,10 +1,14 @@
 services:
   - type: web
     name: aero-shop
-    env: node
+    runtime: node
+    repo: https://github.com/finalna12/Id-shop.kz
+    branch: main
     plan: free
-    buildCommand: "npm install"
+    buildCommand: "npm ci --ignore-scripts"
     startCommand: "npm start"
     envVars:
       - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: SHOP_PRODUCTS_JSON
         sync: false
